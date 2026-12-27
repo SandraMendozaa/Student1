@@ -1,0 +1,35 @@
+void main() {
+    ArrayList<Student1> students = new ArrayList<Student1>();
+
+    students.add(new Student1(105, "Megan Carter", "12 Oak St, Modesto, CA"));
+    students.add(new Student1(101, "Brian Lopez", "45 Elm St, Fresno, CA"));
+    students.add(new Student1(110, "Alice Nguyen", "78 Pine Ave, Stockton, CA"));
+    students.add(new Student1(103, "David Smith", "22 Maple Dr, Modesto, CA"));
+    students.add(new Student1(108, "Carla Jimenez", "9 Birch Ln, Turlock, CA"));
+    students.add(new Student1(102, "Evan Walker", "301 Cedar Ct, Merced, CA"));
+    students.add(new Student1(107, "Grace Kim", "15 Willow Rd, Modesto, CA"));
+    students.add(new Student1(104, "Frank Torres", "88 Spruce St, Riverbank, CA"));
+    students.add(new Student1(109, "Hannah Patel", "6 Aspen Way, Ceres, CA"));
+    students.add(new Student1(106, "Isaac Brown", "40 Walnut Ave, Salida, CA"));
+
+    IO.println("=== Original Order ===");
+    printList(students);
+
+    // Sort by roll number using selection sort.
+    ArrayList<Student1> byRollNo = new ArrayList<Student1>(students);
+    SelectionSort.sort(byRollNo, new RollNoComparator());
+    IO.println("\n=== Sorted by Roll Number ===");
+    printList(byRollNo);
+
+    // Sort by name using selection sort.
+    ArrayList<Student1> byName = new ArrayList<Student1>(students);
+    SelectionSort.sort(byName, new NameComparator());
+    IO.println("\n=== Sorted by Name ===");
+    printList(byName);
+}
+
+private static void printList(ArrayList<Student1> list) {
+    for (Student1 s : list) {
+        IO.println(s);
+    }
+}
